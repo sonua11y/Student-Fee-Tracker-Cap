@@ -8,24 +8,22 @@ import api from '../utils/api';
 const FeeCollectionStatus = ({ onMonthSelect, selectedMonth }) => {
   // Hardcoded data to replace backend API calls
   const [barData, setBarData] = useState([
-    { college: "Anna University", fees: 45 },
-    { college: "VIT University", fees: 38 },
-    { college: "SRM University", fees: 42 },
-    { college: "Amrita University", fees: 35 },
-    { college: "SSN College of Engineering", fees: 28 },
-    { college: "PSG College of Technology", fees: 32 },
-    { college: "Thiagarajar College of Engineering", fees: 25 },
-    { college: "MIT Campus", fees: 22 },
-    { college: "CEG Campus", fees: 18 },
-    { college: "Coimbatore Institute of Technology", fees: 20 },
-    { college: "Madras Institute of Technology", fees: 15 },
-    { college: "Kumaraguru College of Technology", fees: 12 }
+    { college: "Alliance University, Bengaluru", fees: 18 },
+    { college: "AMET University, Chennai", fees: 15 },
+    { college: "Chitkara University, Baddi", fees: 15 },
+    { college: "JECRC University, Jaipur", fees: 14 },
+    { college: "KARE, Srivilliputhur", fees: 14 },
+    { college: "LPU, Jalandhar", fees: 15 },
+    { college: "MIT-ADT, Pune", fees: 14 },
+    { college: "NICHE, Kanyakumari", fees: 13 },
+    { college: "RV University, Bengaluru", fees: 12 },
+    { college: "Yenepoya University, Mangaluru", fees: 10 }
   ]);
   const [pieData, setPieData] = useState([]);
   const [selectedCollege, setSelectedCollege] = useState(null);
-  const [totalCollected, setTotalCollected] = useState(93450000); // 332 * 350000 (sum of fees)
-  const [totalPending, setTotalPending] = useState(271250000); // 775 * 350000 (total students)
-  const [totalStudents, setTotalStudents] = useState(775);
+  const [totalCollected, setTotalCollected] = useState(0);
+  const [totalPending, setTotalPending] = useState(52500000); // 150 * 350000
+  const [totalStudents, setTotalStudents] = useState(150);
   const [lastUpdate, setLastUpdate] = useState('15/12/2024');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -36,8 +34,9 @@ const FeeCollectionStatus = ({ onMonthSelect, selectedMonth }) => {
     setError(null);
     setLastUpdate('15/12/2024');
     // Calculate total collected from hardcoded bar data
-    const totalFees = barData.reduce((sum, item) => sum + (item.fees * 350000), 0);
-    setTotalCollected(totalFees);
+    const totalCount = barData.reduce((sum, item) => sum + item.fees, 0);
+    const totalFees = totalCount * 350000;
+    setTotalCollected(Math.min(totalFees, totalPending));
   }, []);
 
   useEffect(() => {

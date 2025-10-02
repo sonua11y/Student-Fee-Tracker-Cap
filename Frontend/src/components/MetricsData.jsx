@@ -6,19 +6,19 @@ import api from '../utils/api';
 const MetricsData = () => {
     // Hardcoded data to replace backend API calls
     const [metrics, setMetrics] = useState({
-        fastFillingColleges: 8,
-        totalGirls: 285,
-        semFeePaid: 332,
-        withdrawn: 45
+        fastFillingColleges: 5,
+        totalGirls: 40,
+        semFeePaid: 60,
+        withdrawn: 12
     });
 
     useEffect(() => {
         // Simulate data loading without API calls - no actual API calls needed
         setMetrics({
-            fastFillingColleges: 8,
-            totalGirls: 285,
-            semFeePaid: 332,
-            withdrawn: 45
+            fastFillingColleges: 5,
+            totalGirls: 40,
+            semFeePaid: 60,
+            withdrawn: 12
         });
     }, []);
 

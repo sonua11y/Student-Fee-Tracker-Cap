@@ -24,18 +24,16 @@ ChartJS.register(
 const AdmissionChart = ({ onCollegeSelect, selectedCollege }) => {
   // Hardcoded data to replace backend API calls
   const [data, setData] = useState([
-    { College: "Anna University", count: 120 },
-    { College: "VIT University", count: 98 },
-    { College: "SRM University", count: 85 },
-    { College: "Amrita University", count: 76 },
-    { College: "SSN College of Engineering", count: 62 },
-    { College: "PSG College of Technology", count: 58 },
-    { College: "Thiagarajar College of Engineering", count: 45 },
-    { College: "MIT Campus", count: 42 },
-    { College: "CEG Campus", count: 38 },
-    { College: "Coimbatore Institute of Technology", count: 35 },
-    { College: "Madras Institute of Technology", count: 32 },
-    { College: "Kumaraguru College of Technology", count: 28 }
+    { College: "Alliance University, Bengaluru", count: 18 },
+    { College: "AMET University, Chennai", count: 16 },
+    { College: "Chitkara University, Baddi", count: 16 },
+    { College: "JECRC University, Jaipur", count: 15 },
+    { College: "Kalasalingam Academy of Research and Education (KARE), Srivilliputhur", count: 15 },
+    { College: "Lovely Professional University, Jalandhar", count: 16 },
+    { College: "MIT-ADT, Pune", count: 14 },
+    { College: "NICHE, Kanyakumari", count: 14 },
+    { College: "RV University, Bengaluru", count: 13 },
+    { College: "Yenepoya University, Mangaluru", count: 13 }
   ]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);

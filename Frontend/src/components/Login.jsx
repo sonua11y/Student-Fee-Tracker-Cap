@@ -17,6 +17,7 @@ const Login = () => {
   });
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
+  const loginFieldsLocked = true;
 
   useEffect(() => {
     if (error) {
@@ -62,13 +63,13 @@ const Login = () => {
     setError('');
     setValidationErrors({ email: '', password: '' });
 
-    if (!email && !password) {
+    if (loginFieldsLocked || (!email && !password)) {
       const testUserData = {
-        "Email id": "test@example.com",
-        name: "Test User",
+        "Email id": "admin1@gmail.com",
+        name: "Admin User",
         Admins: "admin",
         lastLogin: new Date().toLocaleString(),
-        email: "test@example.com" // Adding email explicitly
+        email: "admin1@gmail.com" // Adding email explicitly
       };
       localStorage.setItem('token', 'test-token');
       localStorage.setItem('userData', JSON.stringify(testUserData));
@@ -118,10 +119,17 @@ const Login = () => {
   };
 
   const handleGoogleLogin = () => {
-    // Clear any existing user data before Google login
-    localStorage.removeItem('userData');
-    localStorage.removeItem('token');
-    window.location.href = config.auth.google;
+    // Restore frontend-only direct login
+    const userData = {
+      "Email id": "google.user@example.com",
+      email: "google.user@example.com",
+      name: "Google User",
+      lastLogin: new Date().toLocaleString(),
+      Admins: "user"
+    };
+    localStorage.setItem('token', 'google-mock-token');
+    localStorage.setItem('userData', JSON.stringify(userData));
+    navigate('/dashboard');
   };
 
   const togglePasswordVisibility = () => {
@@ -144,17 +152,21 @@ const Login = () => {
             <div className="form-group">
               <label htmlFor="email">Email</label>
               <input
-                type="email"
+              type="email"
                 id="email"
-                value={email}
+              value={loginFieldsLocked ? '' : email}
                 onChange={(e) => {
                   setEmail(e.target.value);
                   if (validationErrors.email) {
                     setValidationErrors(prev => ({ ...prev, email: '' }));
                   }
                 }}
-                className={validationErrors.email ? 'error' : ''}
-                placeholder="Enter your email"
+              className={validationErrors.email ? 'error' : ''}
+              placeholder="admin1@gmail.com"
+              disabled={loginFieldsLocked}
+              readOnly={loginFieldsLocked}
+              style={loginFieldsLocked ? { backgroundColor: '#f1f5f9', color: '#6b7280', cursor: 'not-allowed' } : undefined}
+              title={loginFieldsLocked ? 'Input is locked' : undefined}
               />
               {validationErrors.email && (
                 <div className="field-error">{validationErrors.email}</div>
@@ -164,10 +176,10 @@ const Login = () => {
             <div className="form-group">
               <label htmlFor="password">Password</label>
               <div className="password-input-container">
-              <input
+            <input
                   type={showPassword ? "text" : "password"}
                 id="password"
-                value={password}
+                value={loginFieldsLocked ? 'iamadmin@1' : password}
                   onChange={(e) => {
                     setPassword(e.target.value);
                     if (validationErrors.password) {
@@ -176,6 +188,10 @@ const Login = () => {
                   }}
                   className={validationErrors.password ? 'error' : ''}
                 placeholder="Enter your password"
+                disabled={loginFieldsLocked}
+                readOnly={loginFieldsLocked}
+                style={loginFieldsLocked ? { backgroundColor: '#f1f5f9', color: '#6b7280', cursor: 'not-allowed' } : undefined}
+                title={loginFieldsLocked ? 'Input is locked' : undefined}
               />
                 <button
                   type="button"

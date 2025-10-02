@@ -12,60 +12,70 @@ const CentralContent = ({ activeSubTab }) => {
   const [collectedPercentage, setCollectedPercentage] = useState(42.8);
   const [selectedCollege, setSelectedCollege] = useState(null);
   const [femaleData, setFemaleData] = useState([
-    { college: 'Anna University', count: 8 },
-    { college: 'VIT University', count: 7 },
-    { college: 'SRM University', count: 6 },
-    { college: 'Amrita University', count: 5 },
-    { college: 'SSN College of Engineering', count: 4 },
-    { college: 'PSG College of Technology', count: 4 },
-    { college: 'Thiagarajar College of Engineering', count: 3 },
-    { college: 'MIT Campus', count: 3 },
-    { college: 'CEG Campus', count: 2 },
-    { college: 'Coimbatore Institute of Technology', count: 2 },
-    { college: 'Madras Institute of Technology', count: 1 },
-    { college: 'Kumaraguru College of Technology', count: 1 }
+    { college: 'Alliance University, Bengaluru', count: 5 },
+    { college: 'AMET University, Chennai', count: 4 },
+    { college: 'Chitkara University, Baddi', count: 4 },
+    { college: 'JECRC University, Jaipur', count: 4 },
+    { college: 'KARE, Srivilliputhur', count: 4 },
+    { college: 'LPU, Jalandhar', count: 4 },
+    { college: 'MIT-ADT, Pune', count: 4 },
+    { college: 'NICHE, Kanyakumari', count: 4 },
+    { college: 'RV University, Bengaluru', count: 4 },
+    { college: 'Yenepoya University, Mangaluru', count: 3 }
   ]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [barData, setBarData] = useState([]);
-  const [totalCollected, setTotalCollected] = useState(116200000);
-  const [totalPending, setTotalPending] = useState(271250000);
-  const [totalStudents, setTotalStudents] = useState(775);
+  const [totalCollected, setTotalCollected] = useState(21000000);
+  const [totalPending, setTotalPending] = useState(52500000);
+  const [totalStudents, setTotalStudents] = useState(150);
   const [waterfallData, setWaterfallData] = useState([
-    { name: 'Anna University', value: -8, color: '#f44336' },
-    { name: 'VIT University', value: -6, color: '#f44336' },
-    { name: 'SRM University', value: -5, color: '#f44336' },
-    { name: 'Amrita University', value: -4, color: '#f44336' },
-    { name: 'SSN College of Engineering', value: -3, color: '#f44336' },
-    { name: 'PSG College of Technology', value: -3, color: '#f44336' },
-    { name: 'Thiagarajar College of Engineering', value: -2, color: '#f44336' },
-    { name: 'MIT Campus', value: -2, color: '#f44336' },
-    { name: 'CEG Campus', value: -1, color: '#f44336' },
-    { name: 'Others', value: -11, color: '#f44336' }
+    { name: 'Alliance University, Bengaluru', value: -2, color: '#f44336' },
+    { name: 'AMET University, Chennai', value: -1, color: '#f44336' },
+    { name: 'Chitkara University, Baddi', value: -1, color: '#f44336' },
+    { name: 'JECRC University, Jaipur', value: -1, color: '#f44336' },
+    { name: 'KARE, Srivilliputhur', value: -1, color: '#f44336' },
+    { name: 'LPU, Jalandhar', value: -1, color: '#f44336' },
+    { name: 'MIT-ADT, Pune', value: -1, color: '#f44336' },
+    { name: 'NICHE, Kanyakumari', value: -1, color: '#f44336' },
+    { name: 'RV University, Bengaluru', value: -1, color: '#f44336' },
+    { name: 'Yenepoya University, Mangaluru', value: -1, color: '#f44336' }
   ]);
   const [fillingData, setFillingData] = useState([
     {
       type: "Fast Filling",
-      count: 8,
-      colleges: ["Anna University", "VIT University", "SRM University", "Amrita University", "SSN College of Engineering", "PSG College of Technology", "Thiagarajar College of Engineering", "MIT Campus"]
+      count: 6,
+      colleges: [
+        "Alliance University, Bengaluru",
+        "AMET University, Chennai",
+        "Chitkara University, Baddi",
+        "JECRC University, Jaipur",
+        "Kalasalingam Academy of Research and Education (KARE), Srivilliputhur",
+        "Lovely Professional University, Jalandhar"
+      ]
     },
     {
       type: "Slow Filling",
       count: 4,
-      colleges: ["CEG Campus", "Coimbatore Institute of Technology", "Madras Institute of Technology", "Kumaraguru College of Technology"]
+      colleges: [
+        "MIT-ADT, Pune",
+        "NICHE, Kanyakumari",
+        "RV University, Bengaluru",
+        "Yenepoya University, Mangaluru"
+      ]
     }
   ]);
   const [previousYearsData, setPreviousYearsData] = useState([
-    { university: 'Anna University', '2023': 95, '2024': 110, '2025': 120 },
-    { university: 'VIT University', '2023': 82, '2024': 90, '2025': 98 },
-    { university: 'SRM University', '2023': 75, '2024': 80, '2025': 85 },
-    { university: 'Amrita University', '2023': 68, '2024': 72, '2025': 76 },
-    { university: 'SSN College of Engineering', '2023': 55, '2024': 58, '2025': 62 },
-    { university: 'PSG College of Technology', '2023': 50, '2024': 54, '2025': 58 },
-    { university: 'Thiagarajar College of Engineering', '2023': 38, '2024': 42, '2025': 45 },
-    { university: 'MIT Campus', '2023': 35, '2024': 38, '2025': 42 },
-    { university: 'CEG Campus', '2023': 32, '2024': 35, '2025': 38 },
-    { university: 'Coimbatore Institute of Technology', '2023': 28, '2024': 32, '2025': 35 }
+    { university: 'Alliance University, Bengaluru', '2023': 12, '2024': 15, '2025': 18 },
+    { university: 'AMET University, Chennai', '2023': 11, '2024': 14, '2025': 17 },
+    { university: 'Chitkara University, Baddi', '2023': 10, '2024': 13, '2025': 16 },
+    { university: 'JECRC University, Jaipur', '2023': 9, '2024': 12, '2025': 15 },
+    { university: 'KARE, Srivilliputhur', '2023': 9, '2024': 12, '2025': 15 },
+    { university: 'LPU, Jalandhar', '2023': 9, '2024': 12, '2025': 15 },
+    { university: 'MIT-ADT, Pune', '2023': 8, '2024': 11, '2025': 14 },
+    { university: 'NICHE, Kanyakumari', '2023': 8, '2024': 11, '2025': 14 },
+    { university: 'RV University, Bengaluru', '2023': 7, '2024': 10, '2025': 13 },
+    { university: 'Yenepoya University, Mangaluru', '2023': 7, '2024': 10, '2025': 13 }
   ]);
   const [lastUpdate, setLastUpdate] = useState('15/12/2024');
 
@@ -187,7 +197,14 @@ const CentralContent = ({ activeSubTab }) => {
               </div>
               <div className="chart-content">
                 <ResponsiveContainer width="100%" height={300}>
-                  <BarChart data={waterfallData} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
+                  <BarChart data={(function() {
+                    let cumulative = 0;
+                    return waterfallData.map(item => {
+                      const dataPoint = { ...item, baseline: cumulative };
+                      cumulative += item.value;
+                      return dataPoint;
+                    });
+                  })()} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
                     <CartesianGrid strokeDasharray="3 3" />
                     <XAxis 
                       dataKey="name" 
@@ -198,7 +215,9 @@ const CentralContent = ({ activeSubTab }) => {
                     />
                     <YAxis />
                     <Tooltip cursor={false} />
-                    <Bar dataKey="value" fill="#8884d8">
+                    {/* Transparent baseline to create waterfall offsets */}
+                    <Bar dataKey="baseline" stackId="a" fill="transparent" />
+                    <Bar dataKey="value" stackId="a" fill="#8884d8">
                       {waterfallData.map((entry, index) => (
                         <Cell 
                           key={`cell-${index}`} 
@@ -231,8 +250,8 @@ const CentralContent = ({ activeSubTab }) => {
                     <BarChart layout="vertical" data={femaleData} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
                       <XAxis 
                         type="number" 
-                        domain={[0, 10]} 
-                        tickCount={11}
+                        domain={[0, 6]} 
+                        tickCount={7}
                       />
                       <YAxis type="category" dataKey="college" width={150} tick={{ fontSize: 12 }} />
                       <Tooltip cursor={false} />

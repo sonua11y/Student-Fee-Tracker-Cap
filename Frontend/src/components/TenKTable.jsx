@@ -21,24 +21,8 @@ const formatDate = (dateString) => {
 };
 
 const TenKTable = ({ selectedMonth, selectedCollege }) => {
-  // Hardcoded student data to replace backend API calls
-  const [students, setStudents] = useState([
-    { _id: '1', 'Upload date': '2024-12-10', 'Date of payment': '2024-12-08', 'Transaction id': 'TXN001234', 'First Name': 'Arjun', 'Last Name': 'Kumar', 'College': 'Anna University', '10K': 'Yes', 'Sem Fee': 'Yes' },
-    { _id: '2', 'Upload date': '2024-12-10', 'Date of payment': '2024-12-07', 'Transaction id': 'TXN001235', 'First Name': 'Priya', 'Last Name': 'Sharma', 'College': 'VIT University', '10K': 'Yes', 'Sem Fee': 'No' },
-    { _id: '3', 'Upload date': '2024-12-09', 'Date of payment': '2024-12-06', 'Transaction id': 'TXN001236', 'First Name': 'Rahul', 'Last Name': 'Singh', 'College': 'SRM University', '10K': 'Yes', 'Sem Fee': 'Yes' },
-    { _id: '4', 'Upload date': '2024-12-09', 'Date of payment': '2024-12-05', 'Transaction id': 'TXN001237', 'First Name': 'Sneha', 'Last Name': 'Patel', 'College': 'Amrita University', '10K': 'Yes', 'Sem Fee': 'No' },
-    { _id: '5', 'Upload date': '2024-12-08', 'Date of payment': '2024-12-04', 'Transaction id': 'TXN001238', 'First Name': 'Vikram', 'Last Name': 'Reddy', 'College': 'SSN College of Engineering', '10K': 'Yes', 'Sem Fee': 'Yes' },
-    { _id: '6', 'Upload date': '2024-12-08', 'Date of payment': '2024-12-03', 'Transaction id': 'TXN001239', 'First Name': 'Anita', 'Last Name': 'Gupta', 'College': 'PSG College of Technology', '10K': 'Yes', 'Sem Fee': 'No' },
-    { _id: '7', 'Upload date': '2024-12-07', 'Date of payment': '2024-12-02', 'Transaction id': 'TXN001240', 'First Name': 'Karthik', 'Last Name': 'Nair', 'College': 'Thiagarajar College of Engineering', '10K': 'Yes', 'Sem Fee': 'Yes' },
-    { _id: '8', 'Upload date': '2024-12-07', 'Date of payment': '2024-12-01', 'Transaction id': 'TXN001241', 'First Name': 'Meera', 'Last Name': 'Iyer', 'College': 'MIT Campus', '10K': 'Yes', 'Sem Fee': 'No' },
-    { _id: '9', 'Upload date': '2024-12-06', 'Date of payment': '2024-11-30', 'Transaction id': 'TXN001242', 'First Name': 'Arun', 'Last Name': 'Krishnan', 'College': 'CEG Campus', '10K': 'Yes', 'Sem Fee': 'Yes' },
-    { _id: '10', 'Upload date': '2024-12-06', 'Date of payment': '2024-11-29', 'Transaction id': 'TXN001243', 'First Name': 'Divya', 'Last Name': 'Menon', 'College': 'Coimbatore Institute of Technology', '10K': 'Yes', 'Sem Fee': 'No' },
-    { _id: '11', 'Upload date': '2024-12-05', 'Date of payment': '2024-11-28', 'Transaction id': 'TXN001244', 'First Name': 'Suresh', 'Last Name': 'Babu', 'College': 'Madras Institute of Technology', '10K': 'Yes', 'Sem Fee': 'Yes' },
-    { _id: '12', 'Upload date': '2024-12-05', 'Date of payment': '2024-11-27', 'Transaction id': 'TXN001245', 'First Name': 'Lakshmi', 'Last Name': 'Raman', 'College': 'Kumaraguru College of Technology', '10K': 'Yes', 'Sem Fee': 'No' },
-    { _id: '13', 'Upload date': '2024-12-04', 'Date of payment': '2024-11-26', 'Transaction id': 'TXN001246', 'First Name': 'Rajesh', 'Last Name': 'Kumar', 'College': 'Anna University', '10K': 'No', 'Sem Fee': 'No' },
-    { _id: '14', 'Upload date': '2024-12-04', 'Date of payment': '2024-11-25', 'Transaction id': 'TXN001247', 'First Name': 'Pooja', 'Last Name': 'Verma', 'College': 'VIT University', '10K': 'No', 'Sem Fee': 'Yes' },
-    { _id: '15', 'Upload date': '2024-12-03', 'Date of payment': '2024-11-24', 'Transaction id': 'TXN001248', 'First Name': 'Manoj', 'Last Name': 'Pillai', 'College': 'SRM University', '10K': 'No', 'Sem Fee': 'No' }
-  ]);
+  // Generate 150 students based on admission distribution
+  const [students, setStudents] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
@@ -49,7 +33,50 @@ const TenKTable = ({ selectedMonth, selectedCollege }) => {
   const itemsPerPage = 10;
 
   useEffect(() => {
-    // Simulate data loading without API calls
+    // Create 150 consistent mock records from distribution
+    const distribution = [
+      { college: 'Alliance University, Bengaluru', count: 18 },
+      { college: 'AMET University, Chennai', count: 16 },
+      { college: 'Chitkara University, Baddi', count: 16 },
+      { college: 'JECRC University, Jaipur', count: 15 },
+      { college: 'Kalasalingam Academy of Research and Education (KARE), Srivilliputhur', count: 15 },
+      { college: 'Lovely Professional University, Jalandhar', count: 16 },
+      { college: 'MIT-ADT, Pune', count: 14 },
+      { college: 'NICHE, Kanyakumari', count: 14 },
+      { college: 'RV University, Bengaluru', count: 13 },
+      { college: 'Yenepoya University, Mangaluru', count: 13 }
+    ];
+    const total = distribution.reduce((s, d) => s + d.count, 0);
+    const semFeeYes = 60; // keep in sync with metrics
+    const tenKYes = 120;
+    const records = [];
+    let seq = 1;
+    let semYesAssigned = 0;
+    let tenKYesAssigned = 0;
+    const makeId = (n) => n.toString().padStart(3, '0');
+    distribution.forEach((d) => {
+      for (let i = 0; i < d.count; i++) {
+        const idx = seq;
+        const assignSem = semYesAssigned < semFeeYes;
+        const assign10K = tenKYesAssigned < tenKYes;
+        const rec = {
+          _id: String(seq),
+          'Upload date': '2024-12-10',
+          'Date of payment': assign10K ? '2024-12-08' : '-',
+          'Transaction id': `TXN${makeId(1000 + seq)}`,
+          'First Name': `Student${makeId(seq)}`,
+          'Last Name': 'A',
+          'College': d.college,
+          '10K': assign10K ? 'Yes' : 'No',
+          'Sem Fee': assignSem ? 'Yes' : 'No'
+        };
+        if (assignSem) semYesAssigned += 1;
+        if (assign10K) tenKYesAssigned += 1;
+        records.push(rec);
+        seq += 1;
+      }
+    });
+    setStudents(records);
     setLoading(false);
     setError(null);
     setLastUpdate('15/12/2024');

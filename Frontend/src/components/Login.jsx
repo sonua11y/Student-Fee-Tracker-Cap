@@ -119,17 +119,8 @@ const Login = () => {
   };
 
   const handleGoogleLogin = () => {
-    // Restore frontend-only direct login
-    const userData = {
-      "Email id": "google.user@example.com",
-      email: "google.user@example.com",
-      name: "Google User",
-      lastLogin: new Date().toLocaleString(),
-      Admins: "user"
-    };
-    localStorage.setItem('token', 'google-mock-token');
-    localStorage.setItem('userData', JSON.stringify(userData));
-    navigate('/dashboard');
+    // Use real Google OAuth with account chooser
+    window.location.href = `${config.auth.google}?prompt=select_account`;
   };
 
   const togglePasswordVisibility = () => {
